@@ -1,0 +1,57 @@
+Điều kiện cần có trước
+
+	•	Máy Mac (bắt buộc — Xcode chỉ chạy trên macOS, không có trên Windows)
+	•	iPhone thật + dây cáp kết nối với Mac
+	•	Apple ID cá nhân (dùng ID thường như đăng nhập App Store là được, không cần trả phí)
+
+Bạn xác nhận có Mac trong tay không? Vì nếu không có, cần bàn hướng khác trước khi làm tiếp.
+
+Bước 1: Cài Xcode
+
+	•	Mở App Store trên Mac → tìm “Xcode” → tải về (miễn phí, khá nặng ~10-15GB, cần thời gian)
+
+Bước 2: Tạo Project mới
+
+	1.	Mở Xcode → File → New → Project
+	2.	Chọn tab iOS → chọn mẫu App → Next
+	3.	Điền thông tin:
+	•	Product Name: GasMonitorApp
+	•	Interface: chọn SwiftUI
+	•	Language: chọn Swift
+	4.	Bấm Next → chọn nơi lưu → Create
+
+Bước 3: Đưa 8 file code vào project
+
+	1.	Giải nén file zip mình gửi trước đó (GasMonitorApp_Swift.zip)
+	2.	Trong Xcode, ở khung bên trái (Project Navigator), kéo thả cả 8 file .swift vào đúng thư mục project
+	3.	Khi hiện hộp thoại, tick chọn “Copy items if needed” → bấm Finish
+
+Bước 4: Xoá file thừa
+
+	•	Tìm file ContentView.swift (Xcode tự tạo sẵn lúc đầu) → chuột phải → Delete → chọn Move to Trash
+	•	(Không cần file này nữa vì đã có DashboardView.swift thay thế)
+
+Bước 5: Cắm iPhone và chạy thử
+
+	1.	Dùng dây cáp cắm iPhone vào Mac
+	2.	Trên iPhone, nếu hiện hỏi “Trust This Computer?” → bấm Trust
+	3.	Trong Xcode, góc trên cùng có ô chọn thiết bị (thường ghi “Any iOS Device” hoặc tên máy ảo) → bấm vào, chọn đúng tên iPhone của bạn
+	4.	Bấm nút ▶ (Run) ở góc trên trái (hoặc phím tắt Cmd+R)
+
+Bước 6: Xử lý lỗi thường gặp lúc chạy lần đầu
+
+Lỗi “Signing” / “Failed to register bundle identifier”:
+
+	•	Vào tab Signing & Capabilities (bấm vào tên project ở khung trái)
+	•	Ở mục Team, chọn Apple ID của bạn (đăng nhập nếu chưa có: Xcode → Settings → Accounts → bấm + thêm Apple ID)
+	•	Đổi Bundle Identifier thành thứ gì đó độc nhất, ví dụ com.tenban.gasmonitorapp
+
+Lỗi “Untrusted Developer” trên iPhone khi mở app:
+
+	•	Vào Cài đặt iPhone → Cài đặt chung → Quản lý VPN & Thiết bị (hoặc “General → Device Management”)
+	•	Tìm tên Apple ID của bạn → bấm Trust
+
+Sau khi chạy thành công
+
+	•	App sẽ tự cài vào màn hình chính iPhone, dùng bình thường như app khác
+	•	Lưu ý: vì chưa trả phí Developer Program, app sẽ tự hết hạn sau 7 ngày — chỉ cần cắm lại Mac, bấm Run lại 1 lần (khoảng 30 giây) là dùng tiếp được
